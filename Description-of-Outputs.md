@@ -63,7 +63,7 @@ Average fraction of mismatches and gaps between the signature and the non-target
 
 Mismatches and gaps are only counted for genomes with a BLAST hit. Genomes with no BLAST hit do **NOT** contribute to `divergence`. 
 
-See "[How to evaluate signature specificity](QA#how-to-evaluate-signature-specificity)" for more details.
+See "[How to evaluate signature specificity](FAQ#how-to-evaluate-signature-specificity)" for more details.
 
 **`f_neg_hits`**:
 Fraction of non-target genomes with a BLAST hit to the signature (0-1). 
