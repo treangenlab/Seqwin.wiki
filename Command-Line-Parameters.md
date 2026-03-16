@@ -16,9 +16,8 @@ Unless `--download-only` is used, you must provide:
 1. [Input selection](#input-selection)
 2. [Output options](#output-options)
 3. [Signature options](#signature-options)
-4. [Reproducibility and performance](#reproducibility-and-performance)
-5. [NCBI download options](#ncbi-download-options)
-6. [Miscellaneous](#miscellaneous)
+4. [NCBI download options](#ncbi-download-options)
+5. [Miscellaneous](#miscellaneous)
 
 ### Input selection
 
@@ -122,11 +121,11 @@ Only used when `--penalty-th` is not provided.
 
 **`--stringency`, `-s`**
 
-Stringency level controlling sensitivity and specificity of output signatures. 
+Controls the sensitivity and specificity of output signatures. 
 
-Higher values produce lower estimated node penalty thresholds. 
+Increasing this value generally yields fewer and shorter signatures, while improving their sensitivity and specificity. 
 
-Only used when `--penalty-th` is not provided. 
+Internally, Seqwin uses this setting to adjust the estimated node penalty threshold. Only used when `--penalty-th` is not provided. 
 
 - Type: integer
 - Default: `5`
@@ -153,24 +152,6 @@ Do not evaluate signature sequences with BLAST.
 
 - Type: flag
 - Default: `False`
-
----
-
-### Reproducibility and performance
-
-**`--seed`**
-
-Random seed for reproducibility. 
-
-- Type: integer
-- Default: `42`
-
-**`--threads`, `-p`**
-
-Number of parallel processes (CPU cores) to use. 
-
-- Type: integer
-- Default: `4`
 
 ---
 
@@ -225,6 +206,20 @@ Only download genome sequences without running Seqwin.
 ---
 
 ### Miscellaneous
+
+**`--seed`**
+
+Random seed for reproducibility. 
+
+- Type: integer
+- Default: `42`
+
+**`--threads`, `-p`**
+
+Number of parallel processes or threads to use. 
+
+- Type: integer
+- Default: `4`
 
 **`--version`**
 
