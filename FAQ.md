@@ -43,12 +43,12 @@ In this case, the target genome is perfectly conserved within the target group a
 
 In `signatures.csv`, two columns are especially relevant for specificity: `divergence` and `f_neg_hits`. 
 
-These values are computed by aligning each signature against all non-target genomes with BLAST. 
+These values are computed by aligning each signature against all non-target genomes with BLAST. If a genome has multiple hits of the signature, only the best one is reported. 
 
-For example, suppose there are 1000 non-target genomes. If a signature has at least one BLAST hit in 300 of them and no BLAST hit in the remaining 700:
+For example, suppose there are 1000 non-target genomes. If a signature has a BLAST hit in 300 of them and no BLAST hit in the remaining 700:
 
-- `f_neg_hits = 0.3`
-- `divergence` is calculated from the mismatches and gaps in those 300 genomes
+- `f_neg_hits = 300 / 1000 = 0.3`
+- `divergence = D / (1000 * L)`, where D is the number of mismatches and gaps in the 300 genomes with a BLAST hit, L is the length of the signature. 
 
 This means that `divergence` should never be interpreted by itself. 
 
