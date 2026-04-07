@@ -8,8 +8,8 @@ seqwin [OPTIONS]
 
 Unless `--download-only` is used, you must provide:
 
-- one of `--tar-paths` or `--tar-taxa`
-- one of `--neg-paths` or `--neg-taxa`
+- one of `--tar-paths` or `--tar-taxa` (target genomes)
+- one of `--neg-paths` or `--neg-taxa` (non-target genomes)
 
 ## Options
 
@@ -23,7 +23,7 @@ Unless `--download-only` is used, you must provide:
 
 **`--tar-taxa`, `-t`**
 
-Target NCBI taxonomy name or ID. Must be an exact match. 
+Target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Datasets CLI](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/command-line/datasets/) to be installed. 
 
 - Type: repeatable string option
 - Default: none
@@ -35,7 +35,7 @@ Target NCBI taxonomy name or ID. Must be an exact match.
 
 **`--neg-taxa`, `-n`**
 
-Non-target NCBI taxonomy name or ID. Must be an exact match. 
+Non-target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Datasets CLI](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/command-line/datasets/) to be installed. 
 
 - Type: repeatable string option
 - Default: none
@@ -65,7 +65,7 @@ Text file containing paths to non-target genomes in FASTA format, one path per l
 
 **`--prefix`**
 
-Parent path where the output directory will be created. 
+Existing parent path where the output directory will be created. 
 
 - Type: path
 - Default: current working directory
@@ -114,6 +114,8 @@ Node penalty threshold, from 0 to 1. If not provided, Seqwin computes it automat
 
 Do not run Mash to estimate node penalty threshold. Instead, use minimizer sketches. This is much faster but the estimation might be biased. 
 
+If [Mash](https://github.com/marbl/Mash) is not installed, Seqwin falls back to minimizer sketches automatically. 
+
 Only used when `--penalty-th` is not provided. 
 
 - Type: flag
@@ -149,6 +151,8 @@ Estimated maximum length of output signatures. If not provided, no explicit limi
 **`--no-blast`**
 
 Do not evaluate signature sequences with BLAST. 
+
+If [NCBI BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/) is not installed, Seqwin skips BLAST evaluation automatically. 
 
 - Type: flag
 - Default: `False`
