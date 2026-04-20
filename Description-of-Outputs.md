@@ -14,6 +14,7 @@ Seqwin creates the following files/directories inside the directory specified by
 | `seqwin.log`| Execution log |
 
 ## File contents
+Example output files can be found [here](https://github.com/treangenlab/Seqwin/tree/main/test/expected-output). 
 
 ### `signatures.fasta`
 
