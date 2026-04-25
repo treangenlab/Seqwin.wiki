@@ -47,14 +47,30 @@ Non-target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Dataset
 
 **`--tar-paths`**
 
-Text file containing paths to target genomes in FASTA format, one path per line. Gzipped FASTA is supported. 
+Text file containing paths to target genome FASTA files, one path per line. Gzipped FASTA is supported. 
 
 - Type: path
 - Default: none
 
 **`--neg-paths`**
 
-Text file containing paths to non-target genomes in FASTA format, one path per line. Gzipped FASTA is supported. 
+Text file containing paths to non-target genome FASTA files, one path per line. Gzipped FASTA is supported. 
+
+- Type: path
+- Default: none
+
+**`--tar-dir`**
+
+Directory containing target genome FASTA files. Only files directly inside the directory are used (non-recursive). 
+Gzipped FASTA is supported. 
+
+- Type: path
+- Default: none
+
+**`--neg-dir`**
+
+Directory containing non-target genome FASTA files. Only files directly inside the directory are used (non-recursive). 
+Gzipped FASTA is supported. 
 
 - Type: path
 - Default: none
