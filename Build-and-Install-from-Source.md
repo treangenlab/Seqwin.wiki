@@ -19,7 +19,6 @@ If suitable local versions are not available, these tools may be downloaded auto
 - `zlib`
 
 ## Installation
-
 ```bash
 git clone https://github.com/treangenlab/Seqwin.git
 cd Seqwin
@@ -27,22 +26,31 @@ python -m pip install --upgrade pip
 python -m pip install . -v
 ```
 
-**Optional non-Python dependencies**
-- Mash
-- NCBI BLAST+
-- NCBI Datasets CLI
-
-## Verify the installation
-Run a few quick checks after installation:
+**Verify the installation**
 ```bash
 seqwin --help
 python -c "import seqwin; print(seqwin.__version__)"
 python -c "from seqwin.btllib import indexlr; print(indexlr.__name__)"
 ```
 
-## Run the integration test
-From the repository root:
+**Optional non-Python dependencies**
+- Mash
+- NCBI BLAST+
+- NCBI Datasets CLI
+
+Install these separately only if you need workflows that depend on them. 
+
+## Testing
+Run tests from the repository root. Optional non-Python dependencies are not required. 
+
+**Run the smoke test suite**
 ```bash
-python test/run_test.py
+python -m pip install pytest
+pytest -q tests/smoke
+```
+
+**Run the integration test**
+```bash
+python tests/run_example.py
 ```
 This test downloads a small release dataset, runs Seqwin, and checks that the generated `seqwin-out/signatures.fasta` matches the expected output. 
