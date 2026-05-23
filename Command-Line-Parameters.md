@@ -25,7 +25,7 @@ Unless `--download-only` is used, you must provide:
 
 Target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Datasets CLI](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/command-line/datasets/) to be installed. 
 
-- Type: repeatable string option
+- Type: repeatable text option
 - Default: none
 - Example:
 
@@ -37,7 +37,7 @@ Target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Datasets CL
 
 Non-target NCBI taxonomy name or ID. Must be an exact match. Needs [NCBI Datasets CLI](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/command-line/datasets/) to be installed. 
 
-- Type: repeatable string option
+- Type: repeatable text option
 - Default: none
 - Example:
 
@@ -90,7 +90,7 @@ Existing parent path where the output directory will be created.
 
 Name of the output directory created under `--prefix`. 
 
-- Type: string
+- Type: text
 - Default: `seqwin-out`
 
 **`--overwrite`**
@@ -162,7 +162,7 @@ Estimated maximum length of output signatures. If not provided, no explicit limi
 
 - Type: integer
 - Default: none
-- Constraint: must be greater than `--min-len`
+- Must be greater than `--min-len`
 
 **`--no-blast`**
 
@@ -215,6 +215,13 @@ Do not download genomes as gzipped FASTA.
 
 - Type: flag
 - Default: `False`
+
+**`--api-key`**
+
+NCBI API key passed to the Datasets command-line tools. 
+
+- Type: text
+- Default: none
 
 **`--download-only`**
 
